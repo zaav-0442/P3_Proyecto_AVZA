@@ -1,0 +1,16 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Detalles{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/form.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Formulario de Detalle de Pedido</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Guardar</button>
+</form>
+{% endblock %}

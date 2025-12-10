@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/agregar_domicilio.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="domicilio-container">
+    <h1 class="domicilio-title">Agregar nueva dirección</h1>
+
+    <form method="post" class="domicilio-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn-guardar" type="submit">Guardar dirección</button>
+    </form>
+
+    <p class="volver-checkout">
+        <a href="{% url 'checkout' %}">← Volver al checkout</a>
+    </p>
+</div>
+{% endblock %}

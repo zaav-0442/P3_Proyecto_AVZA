@@ -1,0 +1,26 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Nuevo Perfil{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/form.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Editar Perfil</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <fieldset>
+        <legend>Información de Usuario</legend>
+        {{ user_form.as_p }}
+    </fieldset>
+
+    <fieldset>
+        <legend>Información de Cuenta</legend>
+        {{ perfil_form.as_p }}
+    </fieldset>
+
+    <button type="submit" class = "btn">Guardar</button>
+</form>
+{% endblock %}

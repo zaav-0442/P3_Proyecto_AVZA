@@ -1,0 +1,32 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Carritos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Carritos</h2>
+<a href="{% url 'carrito_create' %}" class="btn">Nuevo Carrito</a>
+<table>
+    <tr>
+        <th>ID</th><th>Usuario</th><th>Activo</th><th>Subtotal</th><th>IVA</th><th>Total</th><th>Acciones</th>
+    </tr>
+    {% for carrito in carritos %}
+    <tr>
+        <td>{{ carrito.id }}</td>
+        <td>{{ carrito.usuario.username }}</td>
+        <td>{{ carrito.activo|yesno:"Sí,No" }}</td>
+        <td>{{ carrito.subtotal }}</td>
+        <td>{{ carrito.iva }}</td>
+        <td>{{ carrito.total }}</td>
+        <td>
+            <a href="{% url 'carrito_detail' carrito.id %}">Ver</a>
+            <a href="{% url 'carrito_update' carrito.id %}">Editar</a>
+            <a href="{% url 'carrito_delete' carrito.id %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

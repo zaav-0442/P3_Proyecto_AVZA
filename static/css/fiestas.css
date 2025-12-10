@@ -1,0 +1,159 @@
+.contenido-fiestas {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+    color: white; 
+    text-align: center;
+}
+
+.contenido-fiestas h1 {
+    margin-bottom: 20px;
+    color: #ffd800;
+}
+
+.introduccion-fiestas {
+    font-size: 1.1em;
+    margin-bottom: 40px;
+    color: #ccc;
+}
+
+.contenedor-paquetes {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.paquete-card {
+    background-color: #333;
+    border: 3px solid #666;
+    border-radius: 15px;
+    padding: 30px;
+    width: 30%;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.paquete-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.7);
+}
+
+.paquete-vip {
+    border-color: #38b6ff;
+    background-color: #2a2a2a;
+    transform: scale(1.05);
+}
+
+.paquete-vip h2 {
+    color: #38b6ff !important;
+}
+
+.paquete-card h2 {
+    font-size: 1.8em;
+    color: #ff4d6d;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.precio-paquete {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ffd800;
+    margin: 10px 0 20px 0;
+}
+
+.caracteristicas-lista {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.caracteristicas-lista li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #444;
+}
+
+.caracteristicas-lista li:last-child {
+    border-bottom: none;
+}
+
+.caracteristicas-lista li b {
+    color: #ff4d6d;
+}
+
+.boton-reservar {
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 1.1em;
+    transition: background-color 0.2s;
+}
+
+.boton-reservar:hover {
+    background-color: #ff6a88;
+}
+
+.salones-info h3 {
+    color: #38b6ff;
+    margin-bottom: 20px;
+}
+
+.salon-detalle {
+    display: inline-block;
+    width: 45%;
+    background-color: #222;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px;
+    text-align: left;
+}
+
+.salon-detalle h4 {
+    color: #ffd800;
+    margin-top: 0;
+}
+
+@media (max-width: 992px) {
+    .contenedor-paquetes {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .paquete-card {
+        width: 80%;
+        margin-bottom: 20px;
+    }
+
+    .paquete-vip {
+        transform: none;
+    }
+
+    .salon-detalle {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+}
+
+.nivel-acceso {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #ffd800;
+    background-color: #444;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin: -10px 0 20px 0;
+    display: inline-block;
+    border: 1px solid #ffd800;
+}
+
+.paquete-vip .nivel-acceso {
+    color: #38b6ff;
+    border-color: #38b6ff;
+}

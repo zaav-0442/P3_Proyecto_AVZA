@@ -1,0 +1,85 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Carritos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/form.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>{{ carrito_form.instance.pk|yesno:"Editar Carrito,Nuevo Carrito" }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ carrito_form.as_p }}
+
+    <h3>Items del Carrito</h3>
+    {{ formset.management_form }}
+
+    <table id="detalle-table">
+        {% for form in formset %}
+        <tr class="detalle-form">
+            <td>{{ form.producto }}</td>
+            <td>{{ form.cantidad }}</td>
+            <td>{{ form.DELETE }}</td>
+            {{ form.id }}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <button type="button" id="add-detail" class="btn">+ Añadir otro producto</button>
+
+    <p style="margin-top:12px;">Total: $<span id="carrito-total">0.00</span></p>
+
+    <button type="submit" class="btn">Guardar Carrito</button>
+</form>
+
+<table style="display:none;">
+    <tbody id="empty-form">
+        <tr class="detalle-form">
+        <td>{{ formset.empty_form.producto }}</td>
+        <td>{{ formset.empty_form.cantidad }}</td>
+        <td>{{ formset.empty_form.DELETE }}</td>
+        {{ formset.empty_form.id }}
+        </tr>
+    </tbody>
+</table>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const addButton = document.getElementById("add-detail");
+    const table = document.getElementById("detalle-table");
+    const emptyForm = document.getElementById("empty-form").innerHTML;
+    const totalForms = document.getElementById("id_items-TOTAL_FORMS"); // prefix matches formset
+
+    function bindTotalUpdates() {
+        document.querySelectorAll(".detalle-form select, .detalle-form input[type='number']")
+            .forEach(el => el.addEventListener("input", updateTotal));
+    }
+
+    function updateTotal() {
+        let total = 0;
+        document.querySelectorAll(".detalle-form").forEach(row => {
+            const qtyInput = row.querySelector("input[name*='cantidad']");
+            const productSelect = row.querySelector("select");
+            const qty = parseInt(qtyInput?.value || 0);
+            const price = parseFloat(productSelect?.selectedOptions[0]?.dataset.price || 0);
+            total += qty * price;
+        });
+        document.getElementById("carrito-total").textContent = total.toFixed(2);
+    }
+
+    addButton.addEventListener("click", function() {
+        let count = parseInt(totalForms.value);
+        let newRowHtml = emptyForm.replace(/__prefix__/g, count);
+        table.insertAdjacentHTML("beforeend", newRowHtml);
+        totalForms.value = count + 1;
+        bindTotalUpdates();
+    });
+
+    bindTotalUpdates();
+    updateTotal();
+});
+</script>
+{% endblock %}

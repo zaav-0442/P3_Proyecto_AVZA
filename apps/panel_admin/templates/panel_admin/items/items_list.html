@@ -1,0 +1,27 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Items{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Items de Carrito</h2>
+<table>
+    <tr>
+        <th>Producto</th><th>Cantidad</th><th>Carrito</th>
+    </tr>
+    {% for item in items %}
+    <tr>
+        <td>{{ item.producto.nombre }}</td>
+        <td>{{ item.cantidad }}</td>
+        <td>
+        <a href="{% url 'carrito_detail' item.carrito.id %}">
+            Carrito de {{ item.carrito.usuario.username }}
+        </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

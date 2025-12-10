@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Paquetes de Fiestas - MegaPizzaplex{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/fiestas.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="contenido-fiestas">
+    <h1>🎂 Celebra tu Fiesta en el MegaPizzaplex 🎈</h1>
+    <p class="introduccion-fiestas">
+        Elige el paquete perfecto para un cumpleaños inolvidable. ¡Tenemos opciones para todos los gustos y tamaños de grupo!
+    </p>
+    
+    <section class="contenedor-paquetes">
+        
+        <div class="paquete-card">
+            <h2>El Paquete Estrella 🌟</h2>
+            <p class="nivel-acceso">Acceso: <strong>Nivel 1 (Invitado)</strong></p> 
+            <p class="precio-paquete">$199.99</p>
+            <ul class="caracteristicas-lista">
+                <li>2 horas en un salón de fiesta estándar</li>
+                <li>Pizza y bebidas ilimitadas</li>
+                <li>30 minutos en el área de juegos</li>
+                <li>Regalo especial de Fazbear para el cumpleañero</li>
+                <li>Para hasta 10 invitados</li>
+            </ul>
+            <button class="boton-reservar">¡Reserva Ahora!</button>
+        </div>
+        
+        <div class="paquete-card paquete-vip">
+            <h2>El Paquete VIP ✨</h2>
+            <p class="nivel-acceso">Acceso: <strong>Nivel 3 (VIP)</strong></p>
+            <p class="precio-paquete">$349.99</p>
+            <ul class="caracteristicas-lista">
+                <li><strong>Salón Temático Exclusivo</strong> (Monty o Roxy)</li>
+                <li>Pizza, bebidas y <em>postre</em> ilimitados</li>
+                <li><strong>Acceso Ilimitado</strong> al área de juegos por 3 horas</li>
+                <li>Meet & Greet con un animatrónico (sujeto a disponibilidad)</li>
+                <li>Para hasta 15 invitados</li>
+            </ul>
+            <button class="boton-reservar">¡Reserva Ahora!</button>
+        </div>
+
+        <div class="paquete-card">
+            <h2>Pizzaplex Total 🍕</h2>
+            <p class="nivel-acceso">Acceso: <strong>Nivel 7 (Superstar)</strong></p>
+            <p class="precio-paquete">$599.99</p>
+            <ul class="caracteristicas-lista">
+                <li><strong>Salón VIP Privado con vista al Atrio</strong></li>
+                <li>Catering completo (Pizza, snacks, postres)</li>
+                <li>Pases ilimitados para <strong>TODAS las atracciones</strong></li>
+                <li>Bolsa de regalos de mercancía para cada invitado</li>
+                <li>Para hasta 20 invitados</li>
+            </ul>
+            <button class="boton-reservar">¡Reserva Ahora!</button>
+        </div>
+    </section>
+</main>
+{% endblock %}

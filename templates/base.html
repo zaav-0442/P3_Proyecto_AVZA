@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MegaPizzaplex{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="{% url 'inicio' %}">Mega Pizzaplex</a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="{% url 'inicio' %}" class="{% if request.path == '/' %}active{% endif %}">Inicio</a></li>
+                
+                <li><a href="{% url 'instalaciones' %}" class="{% if request.path == '/instalaciones/' %}active{% endif %}">Nuestras Instalaciones</a></li>
+                
+                <li class="nav-item has-submenu">
+                    <a href="#">Mercancía ▾</a>
+                    <ul class="submenu">
+                        <li><a href="{% url 'tienda' %}">Tienda</a></li>
+                        <li><a href="{% url 'categorias' %}">Categorías</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="{% url 'fiestas' %}" class="{% if request.path == '/fiestas/' %}active{% endif %}">Fiestas</a></li>
+                
+                <li><a href="{% url 'conocenos' %}" class="{% if request.path == '/conocenos/' %}active{% endif %}">Conócenos</a></li>
+            </ul>
+
+            <div class="user-menu">
+                {% if user.is_authenticated %}
+                <div class="nav-user">
+                    <span class="username">
+                        ¡Bienvenido, {{ user.username }}!
+                    </span>
+
+                    <ul class="dropdown">
+                        <li><a href="{% url 'perfil' %}">👤 Ver perfil</a></li>
+
+                        <li><a href="{% url 'carrito' %}">🛒 Carrito de compras</a></li>
+
+                        {% if user.is_staff %}
+                        <li><a href="{% url 'panel_dashboard' %}">⚙️ Panel de administración</a></li>
+                        {% endif %}
+
+                        <li>
+                            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" style="background:none; border:none; cursor:pointer;">
+                                    🚪 Cerrar sesión
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+                {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+                <a href="{% url 'registro' %}">Registrarse</a>
+                {% endif %}
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class = "footer">
+        © {{ now|date:"Y" }} Mega Pizzaplex — Creado por Zoé Alva, CBTIS 128 (Submódulo PR 42 "Construye Bases de Datos para Aplicaciones Web")
+    </footer>
+
+</body>
+</html>

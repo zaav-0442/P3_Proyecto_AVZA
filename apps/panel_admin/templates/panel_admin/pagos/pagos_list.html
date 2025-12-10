@@ -1,0 +1,31 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Pagos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Pagos</h2>
+<a href="{% url 'pago_create' %}" class="btn">Nuevo Pago</a>
+<table>
+    <tr>
+        <th>ID</th><th>Pedido</th><th>Usuario</th><th>Método</th><th>Monto</th><th>Confirmado</th><th>Acciones</th>
+    </tr>
+    {% for pago in pagos %}
+    <tr>
+        <td>{{ pago.id }}</td>
+        <td><a href="{% url 'pedido_detail' pago.pedido.id %}">Pedido #{{ pago.pedido.id }}</a></td>
+        <td>{{ pago.usuario.username }}</td>
+        <td>{{ pago.get_metodo_display }}</td>
+        <td>{{ pago.monto }}</td>
+        <td>{{ pago.confirmado|yesno:"Sí,No" }}</td>
+        <td>
+        <a href="{% url 'pago_update' pago.id %}">Editar</a>
+        <a href="{% url 'pago_delete' pago.id %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

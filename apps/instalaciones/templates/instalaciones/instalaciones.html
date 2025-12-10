@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nuestras Instalaciones - MegaPizzaplex{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/instalaciones.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="contenido-instalaciones">
+    <h1>🎉 ¡Explora el Mega Pizzaplex! 🎉</h1>
+    
+    <div class="instalacion-card">
+        <div class="instalacion-imagen">
+            <img src="{% static 'img/backstage.jpg' %}" alt="Backstage del MegaPizzaplex">
+        </div>
+        <div class="instalacion-info">
+            <h2>Backstage 🎤</h2>
+            <p>
+                La zona <strong>restringida</strong> donde nuestros animatrónicos se preparan para el show. Aquí se realizan reparaciones, mantenimiento y recargas de energía. ¡Acceso solo para personal autorizado! Es una red de pasillos y talleres vitales para el funcionamiento de nuestras estrellas.
+            </p>
+        </div>
+    </div>
+
+    <div class="instalacion-card">
+        <div class="instalacion-imagen">
+            <img src="{% static 'img/montys_golf.jpg' %}" alt="Monty's Gator Golf">
+        </div>
+        <div class="instalacion-info">
+            <h2>Monty's Gator Golf 🐊</h2>
+            <p>
+                ¡Ven y pon a prueba tus habilidades en nuestro mini-golf temático del pantano, presentado por <strong>Montgomery Gator</strong>! Disfruta de una experiencia de golf salvaje con luces de neón y decoración vibrante. ¡Cuidado con las trampas de agua y los animatrónicos sorpresa!
+            </p>
+        </div>
+    </div>
+
+    <div class="instalacion-card">
+        <div class="instalacion-imagen">
+            <img src="{% static 'img/daycare.jpg' %}" alt="Superstar Daycare">
+        </div>
+        <div class="instalacion-info">
+            <h2>Superstar Daycare ☀️🌙</h2>
+            <p>
+                Un lugar seguro y divertido para los más pequeños, vigilado por nuestro amable personal. Incluye una gran piscina de pelotas y una zona de siesta. ¡Recuerda, <strong>las luces deben permanecer encendidas</strong> en todo momento para la seguridad y diversión de todos!
+            </p>
+        </div>
+    </div>
+    
+    <div class="instalacion-card">
+        <div class="instalacion-imagen">
+            <img src="{% static 'img/fazcade.jpg' %}" alt="Fazcade">
+        </div>
+        <div class="instalacion-info">
+            <h2>Fazcade 🕹️</h2>
+            <p>
+                El paraíso de los jugadores, con docenas de máquinas recreativas clásicas y nuevas. ¡Acumula tickets y canjéalos por increíbles premios de Fazbear! Un lugar ruidoso, lleno de luces de neón y vibras de la vieja escuela.
+            </p>
+        </div>
+    </div>
+
+    <div class="instalacion-card">
+        <div class="instalacion-imagen">
+            <img src="{% static 'img/fazer_blast.jpg' %}" alt="Fazer Blast">
+        </div>
+        <div class="instalacion-info">
+            <h2>Fazer Blast 🚀</h2>
+            <p>
+                ¡Prepárate para la batalla láser definitiva! Este campo de combate futurista te permite unirte al equipo de Chica o de Foxy y enfrentarte a tus amigos. <strong>¡Cuidado con los robots de seguridad!</strong> Es la atracción ideal para desatar tu adrenalina y competir por la puntuación más alta.
+            </p>
+        </div>
+    </div>
+
+    <div class="instalacion-card">
+        <div class="instalacion-imagen">
+            <img src="{% static 'img/roxy_raceway.jpg' %}" alt="Roxy Raceway">
+        </div>
+        <div class="instalacion-info">
+            <h2>Roxy Raceway 🏎️</h2>
+            <p>
+                Súbete a un kart y siente la velocidad en la pista de carreras de <strong>Roxanne Wolf</strong>. La atracción más rápida del Pizzaplex cuenta con luces de neón, curvas cerradas y obstáculos emocionantes. ¡Solo los más rápidos y audaces llegan a la meta!
+            </p>
+        </div>
+    </div>
+
+    <div class="instalacion-card">
+        <div class="instalacion-imagen">
+            <img src="{% static 'img/atrio_principal.jpg' %}" alt="El Atrio Principal">
+        </div>
+        <div class="instalacion-info">
+            <h2>El Atrio Principal 🌟</h2>
+            <p>
+                El corazón y el centro neurálgico del Mega Pizzaplex, extendiéndose a través de múltiples pisos. Desde aquí puedes acceder a casi todas las atracciones y tiendas. Es el lugar donde se realizan los espectáculos principales de la banda en el escenario central.
+            </p>
+        </div>
+    </div>
+</main>
+{% endblock %}

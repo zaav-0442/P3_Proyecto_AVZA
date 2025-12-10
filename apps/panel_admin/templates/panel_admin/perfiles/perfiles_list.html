@@ -1,0 +1,43 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Usuarios{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Usuarios</h2>
+<a href="{% url 'perfil_create' %}" class="btn">Nuevo Usuario</a>
+<table>
+    <tr>
+        <th>Usuario</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Fecha Nacimiento</th>
+        <th>Carrito</th>
+        <th>Acciones</th>
+    </tr>
+    {% for perfil in perfiles %}
+    <tr>
+        <td>{{ perfil.usuario.username }}</td>
+        <td>{{ perfil.usuario.email }}</td>
+        <td>{{ perfil.telefono }}</td>
+        <td>{{ perfil.fecha_nacimiento }}</td>
+        <td>
+            {% if perfil.usuario.carrito %}
+                <a href="{% url 'carrito_detail' perfil.usuario.carrito.id %}">
+                    Ver Carrito
+                </a>
+            {% else %}
+                -
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'perfil_update' perfil.id %}">Editar</a>
+            <a href="{% url 'perfil_delete' perfil.id %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

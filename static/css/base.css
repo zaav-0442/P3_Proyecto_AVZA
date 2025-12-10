@@ -1,0 +1,171 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== Paleta ===== */
+:root {
+    --bg-main: #24222b;
+    --bg-card: #0a0a0f;
+    --text: #f2f2f2;
+
+    --accent-purple: #f755cf;
+    --accent-blue: #3ca7ff;
+    --accent-orange: #f9a916;
+}
+
+/* ===== General ===== */
+body {
+    background-color: var(--bg-main);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    color: var(--text);
+    background-color: var(--accent-blue);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(110, 250, 255, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo a {
+    color: var(--accent-orange);
+    font-size: 1.5rem;
+    text-decoration: none;
+    text-shadow: 0 0 50px var(--accent-purple);
+}
+
+.nav-links {
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    position: relative;
+    font-size: 1rem;
+}
+
+.nav-links .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    min-width: 180px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.nav-links .submenu li {
+    display: block;
+}
+
+.nav-links .submenu li a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links .submenu li a:hover {
+    background-color: #f0f0f0;
+}
+
+.nav-links li.has-submenu:hover > .submenu {
+    display: block;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 0;
+    background: var(--accent-orange);
+    left: 0;
+    bottom: -4px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.user-menu .login-btn {
+    padding: 0.5rem 1rem;
+    background: var(--accent-orange);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: var(--accent-blue);
+}
+
+.logout-form {
+    display: inline;
+}
+
+.logout-btn {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    padding: 0;
+    font-family: inherit;
+    text-transform: none;
+}
+
+.logout-btn::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 0;
+    background: var(--accent-orange);
+    left: 0;
+    bottom: -4px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover::after {
+    width: 100%;
+}
+
+/* ===== Footer ===== */
+.footer {
+    background: var(--bg-card);
+    text-align: center;
+    padding: 1rem;
+    color: var(--text);
+    box-shadow: 0 -3px 10px rgba(204, 204, 204, 0.2);
+}

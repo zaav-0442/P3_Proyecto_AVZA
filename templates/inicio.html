@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio - MegaPizzaplex{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/inicio.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="hero-banner">
+        </div>
+
+    <div class="welcome-container">
+        <h1>¡Bienvenido a la Página Oficial de Freddy Fazbear's Mega Pizzaplex!</h1>
+        <p>Explora nuestros productos haciendo clic abajo.</p>
+        
+        <a href="{% url 'tienda' %}" class="btn-cta">IR A LA TIENDA</a>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="about-container">
+        <div class="about-text">
+            <h2>¡Bienvenidos al Freddy Fazbear's Mega Pizzaplex!</h2>
+            <p>
+                Tu destino definitivo para el entretenimiento y la diversión en familia. Aquí, en nuestro complejo de entretenimiento, 
+                te ofrecemos una experiencia única que combina lo mejor de las compras, la gastronomía y el entretenimiento en un solo lugar.
+            </p>
+            <p>
+                Desde <strong>boutiques exclusivas</strong> hasta <strong>tiendas de tus marcas favoritas</strong>, encontrarás todo lo que necesitas 
+                para un día de compras inolvidable.
+            </p>
+            <p>
+                Además, nuestros <strong>salones de fiestas</strong> están listos para hacer realidad tus celebraciones más especiales, 
+                con opciones para todas las edades y gustos.
+            </p>
+            <p>
+                No olvides disfrutar de nuestra variada oferta gastronómica, que incluye <strong>restaurantes, cafeterías y food trucks</strong> 
+                que satisfarán todos tus antojos.
+            </p>
+            <p class="highlight">
+                ¡Te invitamos a explorar, disfrutar y crear momentos memorables con nosotros en MegaPizzaplex!
+            </p>
+        </div>
+        <div class="about-image-container">
+            <img src="{% static 'img/AtriumStageView.jpg' %}" alt="Vista del Atrium Stage" class="about-image">
+        </div>
+    </div>
+</section>
+
+{% endblock %}

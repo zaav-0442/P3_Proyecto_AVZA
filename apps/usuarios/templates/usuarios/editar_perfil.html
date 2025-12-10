@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Editar Perfil - MegaPizzaplex{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/editar_perfil.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="perfil-wrap">
+    <div class="perfil-card">
+        <div class="perfil-header">
+            <h1>✏️ Editar perfil</h1>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="perfil-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="perfil-actions">
+                <button type="submit" class="btn-save">💾 Guardar cambios</button>
+                <a href="{% url 'perfil' %}" class="btn-cancel">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

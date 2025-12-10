@@ -1,0 +1,16 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Categorías{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/form.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Formulario de Categoría</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Guardar</button>
+</form>
+{% endblock %}

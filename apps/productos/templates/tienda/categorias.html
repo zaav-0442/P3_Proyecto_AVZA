@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Categorías - MegaPizzaplex{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/categorias.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="contenido-categorias">
+    <h1>🛍️ Categorías de Mercancía</h1>
+    <p class="introduccion-categorias">
+        Explora nuestras categorías y descubre productos únicos inspirados en el MegaPizzaplex.
+    </p>
+
+    <section class="contenedor-categorias">
+        {% for categoria in categorias %}
+        <div class="categoria-card">
+            <div class="categoria-imagen">
+                <img src="{{ categoria.imagen.url }}" alt="{{ categoria.nombre }}">
+            </div>
+            <div class="categoria-info">
+                <h2>{{ categoria.nombre }}</h2>
+                <p>{{ categoria.descripcion }}</p>
+                <a href="{% url 'tienda' %}?categoria={{ categoria.id }}" class="boton-ver-productos">
+                    Ver productos
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No hay categorías disponibles actualmente.</p>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

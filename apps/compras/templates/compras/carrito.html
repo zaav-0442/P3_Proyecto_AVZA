@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Carro de Compras - MegaPizzaplex{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/carrito.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="cart-wrap">
+    <div class="cart-header">
+        <div class="cart-title">
+            <h1>Tu carrito</h1>
+            <span class="cart-badge">
+                {% if es_invitado %}
+                    {{ carrito|length }} artículo{% if carrito|length != 1 %}s{% endif %}
+                {% else %}
+                    {{ carrito.items.count }} artículo{% if carrito.items.count != 1 %}s{% endif %}
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="cart-actions">
+            <a href="{% url 'tienda' %}" style="color:var(--muted); text-decoration:none; font-weight:600;">Seguir comprando →</a>
+        </div>
+    </div>
+
+    {% if not es_invitado %}
+        {# ====================================================== #}
+        {#  CARRITO PARA USUARIO LOGUEADO                        #}
+        {# ====================================================== #}
+
+        {% if carrito.items.all %}
+        <div class="items-list">
+            {% for item in carrito.items.all %}
+            <div class="item-card" aria-live="polite">
+
+                <div class="item-media" title="{{ item.producto.nombre }}">
+                    {% if item.producto.imagen %}
+                        <img src="{{ item.producto.imagen.url }}" alt="{{ item.producto.nombre }}">
+                    {% else %}
+                        <img src="{% static 'img/placeholder-92.png' %}" alt="Sin imagen">
+                    {% endif %}
+                </div>
+
+                <div class="item-info">
+                    <h3>{{ item.producto.nombre }}</h3>
+                    <p>{{ item.producto.descripcion|truncatechars:80 }}</p>
+                </div>
+
+                <div class="item-actions">
+                    <div class="qty-control">
+                        <form action="{% url 'disminuir_carrito' item.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="qty-btn">−</button>
+                        </form>
+                        <div class="qty-display">{{ item.cantidad }}</div>
+                        <form action="{% url 'agregar_carrito' item.producto.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="qty-btn">＋</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="item-price">
+                    <div class="price">${{ item.producto.precio|floatformat:2 }}</div>
+                    <div class="subtotal">Subtotal: ${{ item.subtotal|floatformat:2 }}</div>
+                </div>
+
+                <div class="remove-col">
+                    <form action="{% url 'eliminar_carrito' item.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="remove-btn">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+            <div class="empty">
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega productos a tu carrito y aparecerán aquí. 😊</p>
+                <p><a href="{% url 'tienda' %}" style="color:var(--accent); font-weight:700; text-decoration:none;">Ir a la tienda</a></p>
+            </div>
+        {% endif %}
+
+
+    {% else %}
+        {# ====================================================== #}
+        {#  CARRITO PARA INVITADO (SESSION)                      #}
+        {# ====================================================== #}
+
+        {% if carrito %}
+        <div class="items-list">
+            {% for item in carrito %}
+            {% with prod=item.producto %}
+            <div class="item-card">
+
+                <div class="item-media" title="{{ prod.nombre }}">
+                    {% if prod.imagen %}
+                        <img src="{{ prod.imagen.url }}" alt="{{ prod.nombre }}">
+                    {% else %}
+                        <img src="{% static 'img/placeholder-92.png' %}" alt="Sin imagen">
+                    {% endif %}
+                </div>
+
+                <div class="item-info">
+                    <h3>{{ prod.nombre }}</h3>
+                    <p>{{ prod.descripcion|truncatechars:80 }}</p>
+                </div>
+
+                <div class="item-actions">
+                    <div class="qty-control">
+                        <form action="{% url 'disminuir_carrito' prod.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="qty-btn">−</button>
+                        </form>
+                        <div class="qty-display">{{ item.cantidad }}</div>
+                        <form action="{% url 'agregar_carrito' prod.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="qty-btn">＋</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="item-price">
+                    <div class="price">${{ prod.precio|floatformat:2 }}</div>
+                    <div class="subtotal">Subtotal: ${{ item.subtotal|floatformat:2 }}</div>
+                </div>
+
+                <div class="remove-col">
+                    <form action="{% url 'eliminar_carrito' prod.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="remove-btn">Eliminar</button>
+                    </form>
+                </div>
+
+            </div>
+            {% endwith %}
+            {% endfor %}
+        </div>
+
+        {% else %}
+            <div class="empty">
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega productos a tu carrito y aparecerán aquí. 😊</p>
+                <p><a href="{% url 'tienda' %}" style="color:var(--accent); font-weight:700; text-decoration:none;">Ir a la tienda</a></p>
+            </div>
+        {% endif %}
+
+    {% endif %}
+
+
+    {# ====================================================== #}
+    {#  RESUMEN Y BOTÓN FINAL                                 #}
+    {# ====================================================== #}
+
+    <div class="summary">
+        <aside class="summary-card" aria-labelledby="resumen-title">
+            <div id="resumen-title" style="font-weight:800;margin-bottom:8px;">Resumen del pedido</div>
+
+            <div class="summary-row">
+                <div>Subtotal</div>
+                <div>${{ subtotal|floatformat:2 }}</div>
+            </div>
+
+            <div class="summary-row">
+                <div>IVA (16%)</div>
+                <div>${{ iva|floatformat:2 }}</div>
+            </div>
+
+            <div class="summary-row total">
+                <div>Total</div>
+                <div>${{ total|floatformat:2 }}</div>
+            </div>
+
+            {% if es_invitado %}
+                <a href="{% url 'login' %}?next={% url 'checkout' %}"
+                    class="checkout-btn"
+                    style="text-decoration:none; display:block; text-align:center; margin-top:12px;">
+                    Continuar
+                </a>
+            {% else %}
+                <form action="{% url 'checkout' %}" method="get" style="margin-top:12px;">
+                    <button class="checkout-btn" type="submit">Finalizar compra</button>
+                </form>
+            {% endif %}
+        </aside>
+    </div>
+
+</div>
+
+{% endblock %}

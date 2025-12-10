@@ -1,0 +1,91 @@
+/* ======== CONTENEDOR PRINCIPAL ======== */
+.domicilio-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ======== TÍTULO ======== */
+.domicilio-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* ======== FORMULARIO ======== */
+.domicilio-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ======== LABEL Y CAMPOS ======== */
+.domicilio-form label {
+    font-weight: 600;
+    color: #444;
+}
+
+.domicilio-form input,
+.domicilio-form textarea,
+.domicilio-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.domicilio-form input:focus,
+.domicilio-form textarea:focus,
+.domicilio-form select:focus {
+    outline: none;
+    border-color: #4a90e2;
+}
+
+/* ======== TEXTAREA ======== */
+.domicilio-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ======== BOTÓN GUARDAR ======== */
+.btn-guardar {
+    margin-top: 15px;
+    padding: 12px 16px;
+    background: #4a90e2;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-guardar:hover {
+    background: #357abd;
+}
+
+/* ======== ENLACE VOLVER ======== */
+.volver-checkout {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.volver-checkout a {
+    color: #4a90e2;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.volver-checkout a:hover {
+    color: #2f5f8b;
+}

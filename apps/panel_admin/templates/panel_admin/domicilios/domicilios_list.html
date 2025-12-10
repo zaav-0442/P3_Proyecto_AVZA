@@ -1,0 +1,33 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Domicilios{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Domicilios</h2>
+<a href="{% url 'domicilio_create' %}" class="btn">Nuevo Domicilio</a>
+<table>
+    <tr>
+        <th>ID</th><th>Usuario</th><th>Dirección</th><th>Ciudad</th><th>Estado</th><th>Código Postal</th><th>Principal</th><th>Acciones</th>
+    </tr>
+    {% for domicilio in domicilios %}
+    <tr>
+        <td>{{ domicilio.id }}</td>
+        <td>{{ domicilio.usuario.username }}</td>
+        <td>{{ domicilio.direccion }}</td>
+        <td>{{ domicilio.ciudad }}</td>
+        <td>{{ domicilio.estado }}</td>
+        <td>{{ domicilio.codigo_postal }}</td>
+        <td>{{ domicilio.principal|yesno:"Sí,No" }}</td>
+        <td>
+        <a href="{% url 'domicilio_detail' domicilio.id %}">Ver</a>
+        <a href="{% url 'domicilio_update' domicilio.id %}">Editar</a>
+        <a href="{% url 'domicilio_delete' domicilio.id %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

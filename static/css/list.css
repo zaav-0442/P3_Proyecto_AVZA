@@ -1,0 +1,70 @@
+/* ===== Encabezado ===== */
+h2 {
+    color: var(--accent-purple, #a855f7);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+}
+
+/* ===== Botón nuevo producto ===== */
+.btn {
+    display: inline-block;
+    background: var(--accent-blue, #3b82f6);
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    background: var(--accent-purple, #a855f7);
+    box-shadow: 0 0 12px rgba(168,85,247,0.6);
+}
+
+/* ===== Tabla ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+th, td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    color: #e0e0e0;
+}
+
+th {
+    background-color: #2c2c2c;
+    color: var(--accent-orange, #f97316);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+tr:nth-child(even) {
+    background-color: #252525;
+}
+
+tr:hover {
+    background-color: #333333;
+}
+
+/* ===== Acciones ===== */
+td a {
+    margin-right: 0.6rem;
+    color: var(--accent-blue, #3b82f6);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+td a:hover {
+    color: var(--accent-orange, #f97316);
+}

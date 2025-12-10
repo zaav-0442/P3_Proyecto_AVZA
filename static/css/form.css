@@ -1,0 +1,77 @@
+/* ===== Encabezado ===== */
+h2 {
+    color: var(--accent-purple, #a855f7);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+}
+
+/* ===== Formulario ===== */
+form {
+    background-color: #1e1e1e;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+form p {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: #e0e0e0;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: 8px;
+    border: none;
+    background-color: #2c2c2c;
+    color: #fff;
+    font-size: 1rem;
+    transition: box-shadow 0.3s;
+}
+
+input, select, textarea {
+    max-width: 550px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 8px var(--accent-blue, #3b82f6);
+}
+
+.form-control {
+    width: 200px;
+    padding: 6px;
+}
+.cantidad-input {
+    width: 80px;
+}
+
+
+/* ===== Botón guardar ===== */
+.btn {
+    display: inline-block;
+    background: var(--accent-blue, #3b82f6);
+    color: #fff;
+    padding: 0.8rem 1.4rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: background 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn:hover {
+    background: var(--accent-purple, #a855f7);
+    box-shadow: 0 0 12px rgba(168,85,247,0.6);
+}

@@ -1,0 +1,58 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Estadísticas</h2>
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+        <span class="icon">📦</span>
+        <h3>Productos</h3>
+        <div class="stat-value">{{ total_productos }}</div>
+    </div>
+
+    <div class="dashboard-card">
+        <span class="icon">📂</span>
+        <h3>Categorías</h3>
+        <div class="stat-value">{{ total_categorias }}</div>
+    </div>
+
+    <div class="dashboard-card">
+        <span class="icon">🛒</span>
+        <h3>Carritos</h3>
+        <div class="stat-value">{{ total_carritos }}</div>
+    </div>
+
+    <div class="dashboard-card">
+        <span class="icon">📦</span>
+        <h3>Pedidos</h3>
+        <div class="stat-value">{{ total_pedidos }}</div>
+    </div>
+
+    <div class="dashboard-card">
+        <span class="icon">💳</span>
+        <h3>Pagos</h3>
+        <div class="stat-value">{{ total_pagos }}</div>
+    </div>
+
+    <div class="dashboard-card">
+        <span class="icon">🏠</span>
+        <h3>Domicilios</h3>
+        <div class="stat-value">{{ total_domicilios }}</div>
+    </div>
+
+    <div class="dashboard-card">
+        <span class="icon">👤</span>
+        <h3>Usuarios</h3>
+        <div class="stat-value">{{ total_usuarios }}</div>
+    </div>
+</div>
+
+<img src="{% static 'img/helpy.png' %}" alt="Helpy" class="helpy-img">
+{% endblock %}

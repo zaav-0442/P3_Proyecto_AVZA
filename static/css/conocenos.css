@@ -1,0 +1,130 @@
+.contenido-conocenos {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+    color: white; 
+    text-align: center;
+}
+
+.contenido-conocenos h1 {
+    margin-bottom: 20px;
+    color: #38b6ff;
+}
+
+.introduccion-conocenos {
+    font-size: 1.1em;
+    margin-bottom: 50px;
+    color: #ccc;
+}
+
+.seccion-personajes {
+    text-align: center;
+    margin-bottom: 50px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 30px;
+}
+
+.seccion-personajes h2 {
+    color: #ffd800;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.personaje-card {
+    display: flex;
+    background-color: #292929;
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    color: white;
+    align-items: center;
+    text-align: left;
+}
+
+.seccion-personajes .personaje-card:nth-child(even) {
+    display: flex;
+    flex-direction: row-reverse;
+}
+.seccion-personajes .personaje-card:nth-child(odd) {
+    display: flex;
+    flex-direction: row;
+}
+
+.personaje-imagen {
+    width: 250px;       /* cuadrado fijo */
+    height: 250px;
+    overflow: hidden;   /* recorta lo que sobresalga */
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.personaje-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.personaje-imagen img:hover {
+    transform: scale(1.1);
+}
+
+.personaje-info {
+    flex: 2;
+    padding: 20px 30px;
+}
+
+.personaje-info h3 {
+    color: #ff4d6d;
+    margin-top: 0;
+}
+
+.rol {
+    color: #ffd800;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+.otros-personajes {
+    padding: 40px 20px;
+    border-top: 3px solid #ffcf2f;
+    margin-top: 40px;
+    border-radius: 8px;
+}
+
+.personaje-card.medio-ancho {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: #292929;
+    border: 2px dashed #1f1f1f;
+    border-radius: 10px;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.personaje-card.medio-ancho:hover {
+    transform: scale(1.03);
+    border-color: #e0ba68;
+}
+
+.personaje-card.medio-ancho .personaje-imagen img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.otros-personajes h2 {
+    color: #ffac3f;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.personaje-card.medio-ancho .rol {
+    color: #0077b6;
+    font-weight: bold;
+}

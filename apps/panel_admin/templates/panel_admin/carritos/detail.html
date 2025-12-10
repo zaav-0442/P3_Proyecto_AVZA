@@ -1,0 +1,42 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Carrito de {{ carrito.usuario.username }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Carrito de {{ carrito.usuario.username }}</h2>
+<p>Fecha de creación: {{ carrito.fecha_creacion }}</p>
+<p>Activo: {{ carrito.activo }}</p>
+
+<div class="detail-box">
+    <h3>Items en el carrito</h3>
+    <table>
+        <tr>
+            <th>Producto</th><th>Cantidad</th><th>Subtotal</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>
+                <a href="{% url 'producto_update' item.producto.id %}">
+                    {{ item.producto.nombre }}
+                </a>
+            </td>
+            <td>{{ item.cantidad }}</td>
+            <td>{{ item.subtotal }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No hay items en este carrito.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="detail-box">
+    <h3>Totales</h3>
+    <p>Subtotal: {{ carrito.subtotal }}</p>
+    <p>IVA: {{ carrito.iva }}</p>
+    <p>Total: {{ carrito.total }}</p>
+</div>
+{% endblock %}

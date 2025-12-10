@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Conócenos - MegaPizzaplex{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/conocenos.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="contenido-conocenos">
+    <h1>⭐ ¡Conoce a tus Estrellas Favoritas! ⭐</h1>
+    <p class="introduccion-conocenos">
+        La banda Glamrock y nuestros amigos especiales están listos para hacer de tu visita una experiencia inolvidable.
+    </p>
+
+    <section class="seccion-personajes">
+        <h2>🎶 La Banda Principal: Glamrock 🎸</h2>
+        
+        <div class="personaje-card">
+            <div class="personaje-imagen">
+                <img src="{% static 'img/glamrock_freddy.jpg' %}" alt="Glamrock Freddy">
+            </div>
+            <div class="personaje-info">
+                <h3>Glamrock Freddy 🐻</h3>
+                <p class="rol"><strong>Vocalista y Líder de la Banda</strong></p>
+                <p>El oso más cool del Pizzaplex. Amigable, protector y siempre con una sonrisa. ¡Asegúrate de verlo en el escenario principal del Atrio!</p>
+            </div>
+        </div>
+
+        <div class="personaje-card">
+            <div class="personaje-imagen">
+                <img src="{% static 'img/glamrock_chica.jpg' %}" alt="Glamrock Chica">
+            </div>
+            <div class="personaje-info">
+                <h3>Glamrock Chica 🐔</h3>
+                <p class="rol"><strong>Guitarrista y Chica Fitness</strong></p>
+                <p>A Chica le encanta la pizza, la música y el ejercicio. Es la más enérgica del grupo y siempre está lista para una fiesta. ¡Visítala en Fazcade!</p>
+            </div>
+        </div>
+        
+        <div class="personaje-card">
+            <div class="personaje-imagen">
+                <img src="{% static 'img/montgomery_gator.jpg' %}" alt="Montgomery Gator">
+            </div>
+            <div class="personaje-info">
+                <h3>Montgomery Gator 🐊</h3>
+                <p class="rol"><strong>Bajista y Estrella de Golf</strong></p>
+                <p>El cocodrilo más rudo y con estilo. Lidera el Monty's Gator Golf y le da ese toque de rock pesado a la banda. ¡Cuidado con sus gafas de sol!</p>
+            </div>
+        </div>
+        
+        <div class="personaje-card">
+            <div class="personaje-imagen">
+                <img src="{% static 'img/roxanne_wolf.jpg' %}" alt="Roxanne Wolf">
+            </div>
+            <div class="personaje-info">
+                <h3>Roxanne Wolf 🐺</h3>
+                <p class="rol"><strong>Baterista y Piloto de Carreras</strong></p>
+                <p>La loba más veloz, con una actitud feroz. Lidera el Roxy Raceway y es conocida por su confianza y su increíble melena. ¡La mejor y lo sabe!</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="seccion-personajes otros-personajes">
+        <h2>✨ Amigos Adicionales ✨</h2>
+        
+        <div class="personaje-card medio-ancho">
+            <div class="personaje-imagen">
+                <img src="{% static 'img/daycare_attendant.jpg' %}" alt="Sun and Moon">
+            </div>
+            <div class="personaje-info">
+                <h3>Sol y Luna ☀️🌙</h3>
+                <p class="rol"><strong>Cuidadores del Daycare</strong></p>
+                <p>Los gemelos que vigilan la Superstar Daycare. Sol es brillante y divertido, mientras que Luna prefiere la calma. ¡Recuerda mantener las luces encendidas!</p>
+            </div>
+        </div>
+
+        <div class="personaje-card medio-ancho">
+            <div class="personaje-imagen">
+                <img src="{% static 'img/dj_music_man.jpg' %}" alt="DJ Music Man">
+            </div>
+            <div class="personaje-info">
+                <h3>DJ Music Man 🎧</h3>
+                <p class="rol"><strong>Maestro del Ritmo y la Fiesta</strong></p>
+                <p>El DJ gigante que domina la pista de baile con sus mezclas electrónicas. ¡Prepárate para vibrar con su música en el West Arcade!</p>
+            </div>
+        </div>
+
+        <div class="personaje-card medio-ancho">
+            <div class="personaje-imagen">
+                <img src="{% static 'img/staff_bots.jpg' %}" alt="S.T.A.F.F. Bots">
+            </div>
+            <div class="personaje-info">
+                <h3>S.T.A.F.F. Bots 🤖</h3>
+                <p class="rol"><strong>Asistentes del Pizzaplex</strong></p>
+                <p>Los robots que mantienen todo en orden: desde la limpieza hasta la atención al cliente. Siempre presentes para ayudarte y mantener la magia del Pizzaplex funcionando.</p>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

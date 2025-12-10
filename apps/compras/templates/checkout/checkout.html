@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+
+<div class="checkout-container">
+    <h1 class="checkout-title">Finalizar compra</h1>
+
+    <div class="checkout-grid">
+        <div class="checkout-left">
+            <form id="checkout-form" action="{% url 'checkout' %}" method="post" class="checkout-form">
+                {% csrf_token %}
+
+                <section class="section-box">
+                    <h2 class="section-title">📦 Dirección de Envío</h2>
+                    <label for="direccion">Selecciona una dirección:</label>
+                    <select name="direccion_id" id="direccion" required>
+                        {% for dir in domicilios %}
+                            <option value="{{ dir.id }}" {% if ultima_direccion and dir.id == ultima_direccion.id %}selected{% endif %}>
+                                {{ dir.direccion }} #{{ dir.codigo_postal }}, {{ dir.ciudad }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <p class="new-address">
+                        <a href="{% url 'agregar_domicilio' %}">+ Agregar nueva dirección</a>
+                    </p>
+                </section>
+
+                <section class="section-box">
+                    <h2 class="section-title">💳 Método de Pago</h2>
+                    <label for="metodo">Selecciona método:</label>
+                    <select name="metodo" id="metodo" required>
+                        <option value="Tarjeta">Tarjeta de crédito / débito</option>
+                        <option value="PayPal">PayPal</option>
+                    </select>
+                    <div class="tarjeta-box">
+                        <label>Número de tarjeta</label>
+                        <input type="text" maxlength="16" name="tarjeta" placeholder="XXXX XXXX XXXX XXXX">
+                    </div>
+                </section>
+            </form>
+        </div>
+
+        <div class="checkout-right">
+            <section class="section-box">
+                <h2 class="section-title">🧾 Resumen del pedido</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span>${{ subtotal|floatformat:2 }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>IVA (16%):</span>
+                    <span>${{ iva|floatformat:2 }}</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span>${{ total|floatformat:2 }}</span>
+                </div>
+
+                <button type="submit" form="checkout-form" class="btn-finalizar">
+                    Confirmar pedido
+                </button>
+            </section>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

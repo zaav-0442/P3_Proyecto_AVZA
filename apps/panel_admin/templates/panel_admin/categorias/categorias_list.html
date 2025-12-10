@@ -1,0 +1,32 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Categorías{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Categorías</h2>
+<a href="{% url 'categoria_create' %}" class="btn">Nueva Categoría</a>
+<table>
+    <tr>
+        <th>Nombre</th><th>Descripción</th><th>Productos</th><th>Acciones</th>
+    </tr>
+    {% for categoria in categorias %}
+    <tr>
+        <td>{{ categoria.nombre }}</td>
+        <td>{{ categoria.descripcion }}</td>
+        <td>
+            <a href="{% url 'categoria_detail' categoria.id %}">
+                Ver Productos ({{ categoria.productos.count }})
+            </a>
+        </td>
+        <td>
+            <a href="{% url 'categoria_update' categoria.id %}">Editar</a>
+            <a href="{% url 'categoria_delete' categoria.id %}">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

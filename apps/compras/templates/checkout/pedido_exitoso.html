@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/pedido_exitoso.css' %}">
+
+<div class="success-container">
+
+    <div class="success-card">
+
+        <div class="icon">✔</div>
+
+        <h1>¡Pedido realizado con éxito!</h1>
+
+        <p class="message">
+            Gracias por tu compra. Tu pedido <strong>#{{ pedido.id }}</strong> ha sido registrado y está siendo procesado.
+        </p>
+
+        <div class="details">
+            <p><strong>Fecha:</strong> {{ pedido.fecha_pedido|date:"d/m/Y H:i" }}</p>
+            <p><strong>Total:</strong> ${{ pedido.total|floatformat:2 }}</p>
+            {% if pago %}
+                <p><strong>Método de pago:</strong> {{ pago.metodo }}</p>
+                <p><strong>Estado del pago:</strong>
+                    {% if pago.confirmado %}
+                        Pagado
+                    {% else %}
+                        Pendiente
+                    {% endif %}
+                </p>
+            {% endif %}
+        </div>
+
+        <h2 class="pedido-subtitle">🛒 Productos comprados</h2>
+        <table class="pedido-detalles">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio unitario</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detalle in pedido.detalles.all %}
+                <tr>
+                    <td>{{ detalle.producto.nombre }}</td>
+                    <td>{{ detalle.cantidad }}</td>
+                    <td>${{ detalle.precio_unitario|floatformat:2 }}</td>
+                    <td>${{ detalle.subtotal|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'tienda' %}" class="btn-volver">Seguir comprando</a>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Perfil de {{ user.username }} - MegaPizzaplex{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/perfil.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="perfil-wrap">
+    <div class="perfil-card">
+        <div class="perfil-header">
+            <h1>👤 Perfil de {{ user.username }}</h1>
+        </div>
+        <div class="perfil-body">
+            <div class="perfil-foto">
+                {% if user.perfil.foto %}
+                    <img src="{{ user.perfil.foto.url }}" alt="Foto de perfil">
+                {% else %}
+                    <div class="foto-placeholder">Sin foto</div>
+                {% endif %}
+            </div>
+            <div class="perfil-info">
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Teléfono:</strong> {{ user.perfil.telefono|default:"-" }}</p>
+                <p><strong>Fecha de nacimiento:</strong> {{ user.perfil.fecha_nacimiento|date:"d/m/Y"|default:"-" }}</p>
+            </div>
+        </div>
+        <div class="perfil-actions">
+            <a href="{% url 'editar_perfil' %}" class="btn-edit">✏️ Editar perfil</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tienda{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/tienda.css' %}">
+{% endblock %}
+
+{% block content %}
+<h1 class="titulo-tienda">Productos Disponibles</h1>
+
+<div class="barra-filtros-horizontal">
+    <div class="filtro-icono">
+        <button type="button" class="filtro-btn" onclick="toggleOrdenMenu()">☰</button>
+        <div id="orden-menu" class="orden-menu">
+            <a href="?orden=nombre{% if query %}&q={{ query }}{% endif %}">Nombre</a>
+            <a href="?orden=precio{% if query %}&q={{ query }}{% endif %}">Precio</a>
+            <a href="?orden=stock{% if query %}&q={{ query }}{% endif %}">Stock</a>
+        </div>
+    </div>
+
+    <!--
+    <form method="get" class="busqueda-form">
+        <input type="text" name="q" placeholder="Buscar..." value="{{ query }}">
+        <button type="submit">🔍</button>
+    </form>
+    -->
+
+    <div class="categorias-scroll">
+        {% for cat in categorias %}
+            <a href="?categoria={{ cat.id }}{% if query %}&q={{ query }}{% endif %}" 
+                class="categoria-btn {% if categoria_id == cat.id %}activa{% endif %}">
+                {{ cat.nombre }}
+            </a>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="grid-productos">
+    {% for producto in productos %}
+        <a href="{% url 'detalle_producto' producto.id %}" class="polaroid tarjeta-producto">
+            <div class="tarjeta-img">
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                {% else %}
+                    <img src="{% static 'img/default.jpg' %}" alt="Sin imagen">
+                {% endif %}
+            </div>
+            <div class="container">
+                <h2>{{ producto.nombre }}</h2>
+                <p class="precio">${{ producto.precio }}</p>
+            </div>
+        </a>
+    {% empty %}
+        <p style="text-align:center;">No se encontraron productos.</p>
+    {% endfor %}
+</div>
+
+<script>
+function toggleOrdenMenu() {
+    const menu = document.getElementById("orden-menu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+</script>
+{% endblock %}

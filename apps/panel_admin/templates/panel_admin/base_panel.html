@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Panel Admin{% endblock %}</title>
+    <link rel="stylesheet" href="{% static '/css/panel.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1>Panel de Administración</h1>
+        <nav>
+            <a href="{% url 'inicio' %}" class="btn-frontend">← Volver al sitio</a>
+
+            <a href="{% url 'panel_dashboard' %}">Dashboard</a> |
+            <a href="{% url 'productos_list' %}">Productos</a> |
+            <a href="{% url 'categorias_list' %}">Categorías</a> |
+            <a href="{% url 'perfiles_list' %}">Usuarios</a> |
+            <a href="{% url 'carritos_list' %}">Carritos</a> |
+            <a href="{% url 'pedidos_list' %}">Pedidos</a> |
+            <a href="{% url 'pagos_list' %}">Pagos</a> |
+            <a href="{% url 'domicilios_list' %}">Domicilios</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

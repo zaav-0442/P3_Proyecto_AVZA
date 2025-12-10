@@ -1,0 +1,180 @@
+:root {
+    --accent-purple: #f755f7;
+    --accent-blue: #3ba2f6;
+    --accent-orange: #f9a916;
+    --header-bg-color: #3ba2f6;
+    --navbar-bg-color: #f755f7;
+    --login-button-bg: #f596b6;
+    --text-color: #000000;
+    --white-text: #ffffff;
+}
+
+
+
+header {
+    background-color: var(--navbar-bg-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    height: 60px;
+}
+
+
+
+.logo a {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 2em;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--white-text);
+    text-shadow: 0 0 10px var(--accent-purple);
+}
+
+
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; 
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-links li {
+    margin: 0 10px;
+    position: relative;
+}
+
+.nav-links a {
+    color: var(--text-color); /* Texto negro como en la imagen */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1em;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent-purple); /* Color de resaltado al pasar el ratón o si está activo */
+}
+
+/* --- ESTILO DEL SEPARADOR (|) entre enlaces --- */
+
+.nav-links li:not(:last-child)::after {
+    content: "|";
+    color: var(--text-color); /* Color negro para el separador */
+    margin-left: 20px; /* Espacio después del enlace y antes del separador */
+    position: absolute;
+    right: -25px; /* Ajusta la posición para que el separador quede centrado */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+/* --- ESTILOS DEL MENÚ DE USUARIO (DERECHA) --- */
+
+.user-menu {
+    display: flex;
+    align-items: center;
+}
+
+/* Estilo para los botones de Iniciar Sesión / Registrarse (sin autenticar) */
+.user-menu a {
+    background-color: var(--login-button-bg);
+    color: var(--white-text);
+    text-decoration: none;
+    padding: 10px 15px;
+    margin-left: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s, transform 0.1s;
+    /* Hace que parezca un botón */
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.user-menu a:hover {
+    background-color: #e37da4; /* Un tono un poco más oscuro al pasar el ratón */
+    transform: translateY(-1px);
+}
+
+/* Ocultar el enlace de "Registrarse" y aplicar estilos de botón solo a "Iniciar sesión"
+Si deseas que ambos enlaces tengan estilo de botón, elimina esta sección y ajusta la anterior. */
+.user-menu a:nth-child(2) {
+    /* Si deseas que Registrarse sea un botón menos prominente: */
+    background: none;
+    color: var(--text-color);
+    box-shadow: none;
+    margin-left: 0;
+}
+.user-menu a:nth-child(2):hover {
+    color: var(--accent-purple);
+    background: none;
+    transform: none;
+}
+
+
+/* --- ESTILOS PARA EL USUARIO AUTENTICADO --- */
+
+.nav-user {
+    position: relative;
+    cursor: pointer;
+}
+
+.username {
+    font-weight: bold;
+    color: var(--white-text);
+    padding: 10px 15px;
+    background-color: var(--accent-purple);
+    border-radius: 5px;
+    display: block;
+}
+
+.dropdown {
+    list-style: none;
+    position: absolute;
+    top: 100%; /* Coloca el menú desplegable debajo del nombre de usuario */
+    right: 0;
+    background-color: var(--white-text);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+    z-index: 1000;
+    display: none; /* Inicialmente oculto */
+    padding: 10px 0;
+    margin-top: 5px;
+}
+
+.nav-user:hover .dropdown {
+    display: block; /* Muestra el menú al pasar el ratón */
+}
+
+.dropdown li a {
+    padding: 10px 15px;
+    display: block;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: normal;
+    background: none; /* Sobrescribe el estilo de botón */
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.dropdown li a:hover {
+    background-color: #eee;
+    color: var(--accent-purple);
+    transform: none;
+}

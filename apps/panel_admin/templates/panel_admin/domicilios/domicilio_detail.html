@@ -1,0 +1,17 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Detalle Domicilio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Domicilio #{{ domicilio.id }}</h2>
+<p>Usuario: {{ domicilio.usuario.username }}</p>
+<p>Dirección: {{ domicilio.direccion }}</p>
+<p>Ciudad: {{ domicilio.ciudad }}</p>
+<p>Estado: {{ domicilio.estado }}</p>
+<p>Código Postal: {{ domicilio.codigo_postal }}</p>
+<p>Principal: {{ domicilio.principal|yesno:"Sí,No" }}</p>
+{% endblock %}

@@ -1,0 +1,107 @@
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.producto-detalle-container {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.producto-detalle-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 1100px;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* ===== IMAGEN DEL PRODUCTO ===== */
+.producto-imagen {
+    flex: 1 1 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.producto-imagen img {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Placeholder si el producto no tiene imagen */
+.imagen-placeholder {
+    width: 380px;
+    height: 380px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+/* ===== INFORMACIÓN DEL PRODUCTO ===== */
+.producto-info {
+    flex: 1 1 350px;
+}
+
+.producto-info h1 {
+    font-size: 2rem;
+    color: var(--accent-purple);
+    text-shadow: 0 0 10px var(--accent-purple);
+    margin-bottom: 1rem;
+}
+
+.precio {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--accent-orange);
+    margin-bottom: 1rem;
+}
+
+.descripcion {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: var(--text);
+}
+
+/* ===== BOTONES ===== */
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn-neon {
+    background: var(--accent-purple);
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+    transition: 0.25s;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+}
+
+.btn-neon:hover {
+    background: var(--accent-blue);
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.8);
+}
+
+.btn-volver {
+    background: transparent;
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    color: var(--accent-purple);
+    text-decoration: none;
+    border: 2px solid var(--accent-purple);
+    transition: 0.25s;
+}
+
+.btn-volver:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}

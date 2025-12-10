@@ -1,0 +1,101 @@
+body {
+    background-color: var(--bg-main);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+.login-card {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 20px var(--accent-blue);
+    width: 350px;
+    text-align: center;
+}
+
+.login-title {
+    color: var(--accent-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--accent-blue);
+}
+
+input {
+    width: 100%;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #1a1a1f;
+    color: var(--text);
+}
+
+input:focus {
+    box-shadow: 0 0 10px var(--accent-blue);
+}
+
+.btn-login {
+    background-color: var(--accent-blue);
+    border: none;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    color: var(--text);
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.btn-login:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px var(--accent-purple);
+}
+
+.register-link {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.register-link a {
+    color: var(--accent-purple);
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-shadow: 0 0 6px var(--accent-purple);
+}
+
+/* Mensajes */
+.messages {
+    margin-bottom: 1rem;
+}
+
+.message {
+    padding: 0.5rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.message.warning {
+    background-color: var(--accent-orange);
+    color: var(--bg-card);
+    box-shadow: 0 0 8px var(--accent-purple);
+}

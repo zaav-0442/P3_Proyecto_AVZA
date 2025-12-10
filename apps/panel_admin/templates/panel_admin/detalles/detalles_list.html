@@ -1,0 +1,25 @@
+{% extends "panel_admin/base_panel.html" %}
+{% load static %}
+{% block title %}Detalles{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/list.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Detalles de Pedido</h2>
+<table>
+    <tr>
+        <th>Pedido</th><th>Producto</th><th>Cantidad</th><th>Precio Unitario</th><th>Subtotal</th>
+    </tr>
+    {% for detalle in detalles %}
+    <tr>
+        <td>{{ detalle.pedido.id }}</td>
+        <td>{{ detalle.producto.nombre }}</td>
+        <td>{{ detalle.cantidad }}</td>
+        <td>{{ detalle.precio_unitario }}</td>
+        <td>{{ detalle.subtotal }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

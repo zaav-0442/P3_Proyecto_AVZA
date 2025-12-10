@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ producto.nombre }} - Detalles{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/detalle_producto.css' %}">
+
+<div class="producto-detalle-container">
+
+    <div class="producto-detalle-card">
+
+        <!-- Imagen del producto -->
+        <div class="producto-imagen">
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+            {% else %}
+                <div class="imagen-placeholder"></div>
+            {% endif %}
+        </div>
+
+        <!-- Información -->
+        <div class="producto-info">
+            <h1>{{ producto.nombre }}</h1>
+
+            <p class="precio">${{ producto.precio }}</p>
+
+            <p class="descripcion">{{ producto.descripcion }}</p>
+
+            <div class="acciones">
+                <a href="{% url 'agregar_carrito' producto.id %}" class="btn-neon">
+                    Agregar al carrito
+                </a>
+                
+                <a href="{% url 'tienda' %}" class="btn-volver">
+                    ← Volver a la tienda
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

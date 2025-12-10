@@ -1,0 +1,99 @@
+/* ===== Modo oscuro base ===== */
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== Header ===== */
+header {
+    background: linear-gradient(135deg, #997dc7, #b35fa5);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+
+/* Botón volver al sitio */
+.btn-frontend {
+    background: var(--accent-blue, #000000);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 1rem;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.btn-frontend:hover {
+    background: var(--accent-purple, #ffffff);
+    color: black;
+    box-shadow: 0 0 12px rgba(59, 62, 238, 0.6);
+}
+
+header nav {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+/* ===== Navegación ===== */
+nav {
+    margin-top: 0.8rem;
+}
+
+nav a {
+    color: #e0e0e0;
+    text-decoration: none;
+    margin: 0 0.6rem;
+    font-weight: 600;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+nav a:hover {
+    color: #171a9b;
+    text-shadow: 0 0 6px rgba(70, 120, 255, 0.8);
+}
+
+/* ===== Main ===== */
+main {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ===== Tarjetas de contenido ===== */
+.panel-card {
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.panel-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(65, 217, 255, 0.4);
+}
+
+.panel-card h2 {
+    margin-top: 0;
+    color: #a855f7;
+    font-size: 1.4rem;
+}
+
